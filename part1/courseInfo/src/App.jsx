@@ -1,3 +1,7 @@
+import Header from "./components/Header";
+import Content from "./components/Content";
+import Total from "./components/Total";
+
 const App = () => {
   const course = "Half Stack Application development";
   const part1 = "Fundamentals of React";
@@ -8,17 +12,15 @@ const App = () => {
   const exercise3 = 14;
   return (
     <div>
-      <h1>{course}</h1>
-      <p>
-        {part1} {exercise1}
-      </p>
-      <p>
-        {part2} {exercise2}
-      </p>
-      <p>
-        {part3} {exercise3}
-      </p>
-      <p>Number of exercise {exercise1 + exercise2 + exercise3}</p>
+      <Header course={course} />
+      <Content part={part1} exercise={exercise1} />
+      <Content part={part2} exercise={exercise2} />
+      <Content part={part3} exercise={exercise3} />
+      <Total
+        exercise1={exercise1}
+        exercise2={exercise2}
+        exercise3={exercise3}
+      />
     </div>
   );
 };
