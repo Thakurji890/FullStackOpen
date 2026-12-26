@@ -1,9 +1,6 @@
-const Total = (props) => {
-  return (
-    <p>
-      Number of exercise {props.exercise1 + props.exercise2 + props.exercise3}
-    </p>
-  );
+const Total = ({ parts }) => {
+  const total = parts.reduce((sum, part) => sum + part.exercise, 0);
+  return <p>Number of exercise {total}</p>;
 };
 
 export default Total;

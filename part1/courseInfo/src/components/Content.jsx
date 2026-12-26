@@ -1,8 +1,12 @@
-const Content = (props) => {
+import Part from "./Part.jsx";
+
+const Content = ({ parts }) => {
   return (
-    <p>
-      {props.part} {props.exercise}
-    </p>
+    <div>
+      {parts.map((part) => (
+        <Part key={part.name} name={part.name} exercise={part.exercise} />
+      ))}
+    </div>
   );
 };
 
